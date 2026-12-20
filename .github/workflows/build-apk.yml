@@ -19,16 +19,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          build-tools: 34.0.0
-
-      - name: Accept Android SDK Licenses
+      - name: Configure Pre-installed Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> $GITHUB_ENV
+          echo "$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools" >> $GITHUB_PATH
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Scaffold Android WebView Project
         run: |
@@ -36,7 +34,8 @@ jobs:
           mkdir -p android/app/src/main/assets
           mkdir -p android/app/src/main/res/values
 
-          cp index.html manifest.json service-worker.js icon.svg android/app/src/main/assets/
+          cp index.html manifest.json service-worker.js android/app/src/main/assets/
+          [ -f icon.svg ] && cp icon.svg android/app/src/main/assets/ || true
           [ -f icon-192.png ] && cp icon-192.png android/app/src/main/assets/ || true
           [ -f icon-512.png ] && cp icon-512.png android/app/src/main/assets/ || true
 
@@ -184,7 +183,6 @@ jobs:
       - name: Generate Gradle Wrapper & Build Debug APK
         working-directory: android
         run: |
-          gradle -v || true
           gradle wrapper --gradle-version 8.7 --distribution-type bin
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
