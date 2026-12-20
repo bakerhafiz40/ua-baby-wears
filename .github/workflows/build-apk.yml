@@ -110,7 +110,7 @@ jobs:
           cat << 'EOF' > android/app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">UA Baby Wear's</string>
+              <string name="app_name" translatable="false">UA Baby Wear\'s</string>
           </resources>
           EOF
 
