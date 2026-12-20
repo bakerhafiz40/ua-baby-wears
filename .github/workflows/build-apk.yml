@@ -21,11 +21,14 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          api-level: 34
+          build-tools: 34.0.0
+
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Scaffold Android WebView Project
         run: |
@@ -181,9 +184,10 @@ jobs:
       - name: Generate Gradle Wrapper & Build Debug APK
         working-directory: android
         run: |
-          gradle wrapper --gradle-version 8.7
+          gradle -v || true
+          gradle wrapper --gradle-version 8.7 --distribution-type bin
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
