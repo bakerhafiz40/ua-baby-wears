@@ -19,14 +19,42 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Configure Pre-installed Android SDK
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Prepare Android SDK & PNG Icons
         run: |
-          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> $GITHUB_ENV
-          echo "$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools" >> $GITHUB_PATH
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+
+          SDKMANAGER=""
+          for candidate in \
+            "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK_DIR/cmdline-tools/bin/sdkmanager" \
+            "$(find "$SDK_DIR/cmdline-tools" -name sdkmanager 2>/dev/null | head -n 1)"; do
+            if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+              SDKMANAGER="$candidate"
+              break
+            fi
+          done
+
+          if [ -n "$SDKMANAGER" ]; then
+            (yes || true) | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          fi
+
+          if [ -f icon.svg ]; then
+            if command -v rsvg-convert >/dev/null 2>&1; then
+              rsvg-convert -w 192 -h 192 icon.svg -o icon-192.png
+              rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png
+            elif command -v convert >/dev/null 2>&1; then
+              convert -background none -resize 192x192 icon.svg icon-192.png
+              convert -background none -resize 512x512 icon.svg icon-512.png
+            fi
+          fi
 
       - name: Scaffold Android WebView Project
         run: |
@@ -180,7 +208,7 @@ jobs:
           }
           EOF
 
-      - name: Generate Gradle Wrapper & Build Debug APK
+      - name: Build Debug APK
         working-directory: android
         run: |
           gradle wrapper --gradle-version 8.7 --distribution-type bin
