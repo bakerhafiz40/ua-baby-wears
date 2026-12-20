@@ -9,17 +9,15 @@
   <title>UA Baby Wear's — Sales & Expense Manager</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     :root {
       --bg-base: #08080a;
       --bg-elevated: #111115;
       --glass: rgba(20, 20, 26, 0.78);
       --glass-border: rgba(230, 174, 22, 0.24);
-      --glass-highlight: rgba(255, 227, 110, 0.14);
       --gold-primary: #e6ae16;
       --gold-bright: #ffe36e;
-      --gold-dim: #a87e0a;
       --text-main: #f8f7f3;
       --text-muted: #a6a39a;
       --profit: #34d399;
@@ -57,12 +55,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
       width: 40px;
       height: 40px;
@@ -71,7 +64,6 @@
       box-shadow: 0 0 18px rgba(230, 174, 22, 0.28);
       flex-shrink: 0;
     }
-
     .brand-text h1 {
       font-size: 1.08rem;
       font-weight: 800;
@@ -80,7 +72,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .brand-text span {
       display: block;
       font-size: 0.72rem;
@@ -88,7 +79,6 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
     }
-
     .header-badge {
       font-size: 0.72rem;
       font-weight: 700;
@@ -113,12 +103,7 @@
     }
     .banner.show { display: flex; }
 
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
+    main { max-width: 1080px; margin: 0 auto; padding: 16px; }
     .view { display: none; animation: fadeIn 0.22s ease; }
     .view.active { display: block; }
 
@@ -137,7 +122,6 @@
       box-shadow: var(--shadow-3d);
       margin-bottom: 16px;
     }
-
     .card-title {
       font-size: 1rem;
       font-weight: 700;
@@ -155,7 +139,6 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-
     .kpi {
       background: linear-gradient(155deg, rgba(255, 227, 110, 0.08), rgba(14, 14, 18, 0.92));
       border: 1px solid var(--glass-border);
@@ -165,7 +148,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .kpi::after {
       content: "";
       position: absolute;
@@ -174,7 +156,6 @@
       background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
       opacity: 0.7;
     }
-
     .kpi-label {
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -182,35 +163,17 @@
       letter-spacing: 0.6px;
       margin-bottom: 6px;
     }
-
-    .kpi-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text-main);
-      word-break: break-word;
-    }
+    .kpi-value { font-size: 1.15rem; font-weight: 800; color: var(--text-main); word-break: break-word; }
 
     .text-profit { color: var(--profit) !important; }
     .text-loss { color: var(--loss) !important; }
     .text-gold { color: var(--gold-bright) !important; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+    label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
 
     input, select, textarea {
       width: 100%;
@@ -221,20 +184,13 @@
       color: var(--text-main);
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--gold-primary);
       box-shadow: 0 0 0 3px rgba(230, 174, 22, 0.18);
     }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     button, .btn-label {
       cursor: pointer;
       border: none;
@@ -242,71 +198,30 @@
       padding: 11px 16px;
       font-size: 0.88rem;
       font-weight: 700;
-      transition: transform 0.12s, opacity 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
     button:active, .btn-label:active { transform: scale(0.97); }
-
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
       color: #08080a;
       box-shadow: 0 8px 20px -6px rgba(230, 174, 22, 0.55);
     }
-    .btn-outline {
-      background: transparent;
-      color: var(--gold-bright);
-      border: 1px solid var(--glass-border);
-    }
-    .btn-danger {
-      background: rgba(248, 113, 113, 0.16);
-      color: var(--loss);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-    }
+    .btn-outline { background: transparent; color: var(--gold-bright); border: 1px solid var(--glass-border); }
+    .btn-danger { background: rgba(248, 113, 113, 0.16); color: var(--loss); border: 1px solid rgba(248, 113, 113, 0.4); }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
 
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .filter-bar > * { flex: 1 1 160px; }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.84rem;
-    }
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      vertical-align: middle;
-    }
-    th {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--gold-bright);
-      background: rgba(230, 174, 22, 0.08);
-    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.84rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: middle; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gold-bright); background: rgba(230, 174, 22, 0.08); }
     .num { text-align: right; white-space: nowrap; }
-    .empty-state {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
+    .empty-state { text-align: center; padding: 28px 12px; color: var(--text-muted); font-size: 0.88rem; }
 
     .pill {
       display: inline-block;
@@ -334,7 +249,6 @@
       padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       overflow-x: auto;
     }
-
     .nav-btn {
       flex: 1 0 auto;
       min-width: 54px;
@@ -348,10 +262,7 @@
       border-radius: 10px;
     }
     .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; }
-    .nav-btn.active {
-      color: var(--gold-bright);
-      background: rgba(230, 174, 22, 0.14);
-    }
+    .nav-btn.active { color: var(--gold-bright); background: rgba(230, 174, 22, 0.14); }
 
     #toast {
       position: fixed;
@@ -373,7 +284,6 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* PURE BLACK & WHITE PRINT / PDF STYLING */
     @media print {
       * {
         color: #000 !important;
@@ -386,20 +296,12 @@
       header.app-header, nav.bottom-nav, .no-print, .banner, #toast { display: none !important; }
       .view { display: none !important; }
       #view-report { display: block !important; }
-      .card, .kpi {
-        border: 1px solid #000 !important;
-        break-inside: avoid;
-      }
+      .card, .kpi { border: 1px solid #000 !important; break-inside: avoid; }
       .kpi::after { display: none !important; }
       th { background: #e5e5e5 !important; border: 1px solid #000 !important; }
       td { border: 1px solid #000 !important; }
       table { min-width: 100%; font-size: 11px; border-collapse: collapse; }
-      .print-header {
-        display: block !important;
-        margin-bottom: 14px;
-        border-bottom: 2px solid #000 !important;
-        padding-bottom: 8px;
-      }
+      .print-header { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #000 !important; padding-bottom: 8px; }
     }
     .print-header { display: none; }
   </style>
@@ -427,7 +329,6 @@
   </div>
 
   <main>
-    <!-- DASHBOARD -->
     <section id="view-dashboard" class="view active">
       <div class="kpi-grid" id="dashboard-kpis"></div>
       <div class="card">
@@ -439,7 +340,6 @@
       </div>
     </section>
 
-    <!-- ADD SALE -->
     <section id="view-add-sale" class="view">
       <div class="card">
         <div class="card-title">Add New Sale</div>
@@ -491,7 +391,6 @@
       </div>
     </section>
 
-    <!-- SALES LIST -->
     <section id="view-sales" class="view">
       <div class="card">
         <div class="card-title">
@@ -506,7 +405,6 @@
       </div>
     </section>
 
-    <!-- ADD EXPENSE -->
     <section id="view-add-expense" class="view">
       <div class="card">
         <div class="card-title">Add New Expense</div>
@@ -537,7 +435,6 @@
       </div>
     </section>
 
-    <!-- EXPENSES LIST -->
     <section id="view-expenses" class="view">
       <div class="card">
         <div class="card-title">
@@ -551,7 +448,6 @@
       </div>
     </section>
 
-    <!-- MONTHLY REPORT -->
     <section id="view-report" class="view">
       <div class="print-header">
         <h2>UA Baby Wear's — Monthly Report</h2>
@@ -575,7 +471,6 @@
       </div>
     </section>
 
-    <!-- DATA MANAGEMENT -->
     <section id="view-data" class="view">
       <div class="card">
         <div class="card-title">Data Management &amp; Backup</div>
@@ -635,16 +530,10 @@
     };
     const currentMonth = () => todayISO().slice(0, 7);
 
-    const fmtPKR = (value) => {
-      const num = Number(value) || 0;
-      return 'Rs. ' + num.toLocaleString('en-PK', { maximumFractionDigits: 2 });
-    };
-
-    const escapeHTML = (str) =>
-      String(str ?? '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-
+    const fmtPKR = (value) => 'Rs. ' + (Number(value) || 0).toLocaleString('en-PK', { maximumFractionDigits: 2 });
+    const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
     const uid = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
 
     function loadData() {
@@ -657,15 +546,12 @@
           sales: Array.isArray(parsed.sales) ? parsed.sales : [],
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
         };
-      } catch (err) {
-        console.error('Safe fallback triggered for localStorage read:', err);
+      } catch {
         return { sales: [], expenses: [] };
       }
     }
 
-    function saveData(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
+    function saveData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
     let db = loadData();
     let toastTimer = null;
@@ -706,15 +592,12 @@
       const mExpenses = db.expenses.filter((e) => (e.date || '').startsWith(month));
       const st = calcStats(mSales, mExpenses);
 
-      const profitClass = st.netProfit >= 0 ? 'text-profit' : 'text-loss';
-      const grossClass = st.grossProfit >= 0 ? 'text-profit' : 'text-loss';
-
       document.getElementById('dashboard-kpis').innerHTML = `
         <div class="kpi"><div class="kpi-label">Total Sales (${month})</div><div class="kpi-value text-gold">${fmtPKR(st.totalSales)}</div></div>
         <div class="kpi"><div class="kpi-label">Total Purchase</div><div class="kpi-value">${fmtPKR(st.totalPurchase)}</div></div>
-        <div class="kpi"><div class="kpi-label">Gross Profit</div><div class="kpi-value ${grossClass}">${fmtPKR(st.grossProfit)}</div></div>
+        <div class="kpi"><div class="kpi-label">Gross Profit</div><div class="kpi-value ${st.grossProfit >= 0 ? 'text-profit' : 'text-loss'}">${fmtPKR(st.grossProfit)}</div></div>
         <div class="kpi"><div class="kpi-label">Expenses</div><div class="kpi-value text-loss">${fmtPKR(st.totalExpenses)}</div></div>
-        <div class="kpi"><div class="kpi-label">Net Profit / Loss</div><div class="kpi-value ${profitClass}">${fmtPKR(st.netProfit)}</div></div>
+        <div class="kpi"><div class="kpi-label">Net Profit / Loss</div><div class="kpi-value ${st.netProfit >= 0 ? 'text-profit' : 'text-loss'}">${fmtPKR(st.netProfit)}</div></div>
       `;
 
       const recent = [...db.sales].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
@@ -743,11 +626,8 @@
       const month = document.getElementById('sales-filter-month').value;
       const q = (document.getElementById('sales-filter-search').value || '').trim().toLowerCase();
       const filtered = db.sales
-        .filter((s) => (!month || (s.date || '').startsWith(month)))
-        .filter((s) => {
-          if (!q) return true;
-          return [s.product, s.brand, s.category, s.size].some((f) => String(f || '').toLowerCase().includes(q));
-        })
+        .filter((s) => !month || (s.date || '').startsWith(month))
+        .filter((s) => !q || [s.product, s.brand, s.category, s.size].some((f) => String(f || '').toLowerCase().includes(q)))
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       document.getElementById('sales-list-container').innerHTML = filtered.length ? `
@@ -782,7 +662,7 @@
     function renderExpensesList() {
       const month = document.getElementById('expenses-filter-month').value;
       const filtered = db.expenses
-        .filter((e) => (!month || (e.date || '').startsWith(month)))
+        .filter((e) => !month || (e.date || '').startsWith(month))
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       document.getElementById('expenses-list-container').innerHTML = filtered.length ? `
@@ -878,7 +758,6 @@
       showToast('Expense deleted.');
     };
 
-    // Forms
     function resetSaleForm() {
       document.getElementById('form-sale').reset();
       document.getElementById('sale-date').value = todayISO();
@@ -926,14 +805,12 @@
       switchView('expenses');
     });
 
-    // Filters
     ['sales-filter-month', 'sales-filter-search'].forEach((id) =>
       document.getElementById(id).addEventListener('input', renderSalesList)
     );
     document.getElementById('expenses-filter-month').addEventListener('input', renderExpensesList);
     document.getElementById('report-month').addEventListener('input', renderReport);
 
-    // Data Management
     document.getElementById('btn-export').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -979,7 +856,6 @@
       showToast('All data cleared.');
     });
 
-    // Defaults
     document.getElementById('sale-date').value = todayISO();
     document.getElementById('exp-date').value = todayISO();
     document.getElementById('sales-filter-month').value = currentMonth();
@@ -987,7 +863,6 @@
     document.getElementById('report-month').value = currentMonth();
     renderAll();
 
-    // PWA Install Prompt
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1002,24 +877,19 @@
       document.getElementById('install-banner').classList.remove('show');
     });
 
-    // Service Worker & SKIP_WAITING Update Banner
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js').then((reg) => {
         const showUpdate = (worker) => {
           const banner = document.getElementById('update-banner');
           banner.classList.add('show');
-          document.getElementById('btn-update').onclick = () => {
-            worker.postMessage({ type: 'SKIP_WAITING' });
-          };
+          document.getElementById('btn-update').onclick = () => worker.postMessage({ type: 'SKIP_WAITING' });
         };
         if (reg.waiting) showUpdate(reg.waiting);
         reg.addEventListener('updatefound', () => {
           const newWorker = reg.installing;
           if (!newWorker) return;
           newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              showUpdate(newWorker);
-            }
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) showUpdate(newWorker);
           });
         });
       }).catch(() => {});
